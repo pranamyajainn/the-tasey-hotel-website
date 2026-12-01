@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useSwipe } from "@/lib/useSwipe";
 
 interface RoomsProps {
   onOpenBooking: (category: string) => void;
@@ -70,6 +71,9 @@ export default function Rooms({ onOpenBooking }: RoomsProps) {
   ];
 
   const activeRoom = rooms[activeRoomIndex];
+  const swipe = useSwipe((step) =>
+    setActiveImageIndex((i) => (i + step + activeRoom.images.length) % activeRoom.images.length),
+  );
 
   return (
     <section id="rooms" className="py-20 sm:py-28 bg-[#F8F3EA] text-[#011A51]">
@@ -114,7 +118,7 @@ export default function Rooms({ onOpenBooking }: RoomsProps) {
 
         {/* Active Room */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          <div className="lg:col-span-7 relative min-h-[300px] sm:min-h-[420px] rounded overflow-hidden group">
+          <div {...swipe} className="lg:col-span-7 relative min-h-[300px] sm:min-h-[420px] rounded overflow-hidden group">
             {/* Every room photo is stacked here and loads ahead of time, so the arrows
                 and room tabs switch at once. With one <img> whose src changed, the old
                 photo stayed on screen until the new one downloaded, which on a slow

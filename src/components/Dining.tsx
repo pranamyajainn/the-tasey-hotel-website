@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useSwipe } from "@/lib/useSwipe";
 
 export default function Dining() {
   const [activeDiningTab, setActiveDiningTab] = useState<"haldi" | "jhumka">("haldi");
@@ -52,6 +53,9 @@ export default function Dining() {
   };
 
   const current = restaurants[activeDiningTab];
+  const swipe = useSwipe((step) =>
+    setActiveImageIndex((i) => (i + step + current.images.length) % current.images.length),
+  );
 
   return (
     <section id="dining" className="py-20 sm:py-28 bg-[#FDFBF7] text-[#011A51]">
@@ -95,7 +99,7 @@ export default function Dining() {
 
         {/* Selected Restaurant */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          <div className="lg:col-span-7 relative min-h-[300px] sm:min-h-[420px] rounded overflow-hidden">
+          <div {...swipe} className="lg:col-span-7 relative min-h-[300px] sm:min-h-[420px] rounded overflow-hidden">
             <Image
               src={current.images[activeImageIndex]}
               alt={current.name}
