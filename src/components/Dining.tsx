@@ -4,11 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-interface DiningProps {
-  onOpenBooking: (restaurant: string) => void;
-}
-
-export default function Dining({ onOpenBooking }: DiningProps) {
+export default function Dining() {
   const [activeDiningTab, setActiveDiningTab] = useState<"haldi" | "jhumka">("haldi");
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
@@ -35,7 +31,6 @@ export default function Dining({ onOpenBooking }: DiningProps) {
       timings: "8:00 AM to 10:30 PM daily",
       highlights: "Rajasthani thali served in brassware. Ker Sangri and Dal Baati Churma. North Indian curries and tandoori breads. Indoor seating with ceiling fans.",
       specialty: "Saffron phirni",
-      ctaText: "Reserve a table at Haldi",
     },
     jhumka: {
       name: "Jhumka",
@@ -53,7 +48,6 @@ export default function Dining({ onOpenBooking }: DiningProps) {
       timings: "5:00 PM to midnight daily",
       highlights: "Rooftop pool with a steel railing. Open-air seating beside the pool. Views of nearby buildings and a transmission tower. Mocktails and vegetarian tandoori dishes. Multi-cuisine vegetarian menu.",
       specialty: "Poolside dining",
-      ctaText: "Reserve a table at Jhumka",
     },
   };
 
@@ -166,15 +160,6 @@ export default function Dining({ onOpenBooking }: DiningProps) {
             <p className="mt-2 text-[16px] leading-[1.6] text-[#605A50] max-w-md">
               Specialty: {current.specialty}.
             </p>
-
-            <div className="mt-6">
-              <button
-                onClick={() => onOpenBooking(current.name)}
-                className="px-6 py-3 rounded bg-[#A95A01] hover:bg-[#8C4A00] text-white text-[16px] font-medium transition-colors"
-              >
-                {current.ctaText}
-              </button>
-            </div>
           </div>
         </div>
       </div>

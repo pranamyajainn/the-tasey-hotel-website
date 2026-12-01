@@ -1,3 +1,5 @@
+import { isoDaysFromToday } from "./whatsapp";
+
 /** Canonical origin. Used by metadata, robots, sitemap and structured data. */
 export const SITE_URL = "https://thetaseyhotel.com";
 
@@ -60,6 +62,35 @@ export const HOTEL = {
     "https://www.instagram.com/the_tasey_hotel/",
   ],
 } as const;
+
+/** The hotel's eGlobe booking page. Room ids come from the link the client shared on 1 Dec 2026. */
+const EGLOBE_BOOKING_URL =
+  "https://hotels.eglobe-solutions.com/thetaseyhotelgha/booking/hotels/the-tasey-hotels-jaipur";
+const EGLOBE_ROOM_IDS: Record<string, string> = {
+  "Executive Room": "120898",
+  "Luxury Room": "120900",
+  "Suite Room": "120902",
+};
+
+/** eGlobe link with the room, dates and guests the visitor already picked on this site. */
+export function eglobeBookingUrl(
+  d: { category?: string; checkIn?: string; checkOut?: string; guests?: string } = {},
+): string {
+  const p = new URLSearchParams();
+  const roomId = d.category && EGLOBE_ROOM_IDS[d.category];
+  if (roomId) p.set("roomId", roomId);
+  const nights =
+    d.checkIn && d.checkOut
+      ? Math.round((Date.parse(d.checkOut) - Date.parse(d.checkIn)) / 86_400_000)
+      : 0;
+  // Without dates eGlobe picks today, which is often sold out, so default to tomorrow for 1 night.
+  p.set("checkIn", nights > 0 && d.checkIn ? d.checkIn : isoDaysFromToday(1));
+  p.set("nights", String(nights > 0 ? nights : 1));
+  // Guests arrive as the hero's summary text, e.g. "3 Adults, 1 Child, 1 Room".
+  p.set("adults", d.guests?.match(/(\d+) Adult/)?.[1] ?? "2");
+  p.set("child", d.guests?.match(/(\d+) Child/)?.[1] ?? "0");
+  return `${EGLOBE_BOOKING_URL}?${p}`;
+}
 
 /** Exact location pin; this does not imply a verified Google Business Profile. */
 export const HOTEL_MAP_URL = `https://www.google.com/maps/search/?api=1&query=${HOTEL.latitude},${HOTEL.longitude}`;

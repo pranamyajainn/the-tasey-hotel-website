@@ -2,11 +2,7 @@
 
 import Image from "next/image";
 
-interface CelebrationsProps {
-  onOpenBooking: (category: string) => void;
-}
-
-export default function Celebrations({ onOpenBooking }: CelebrationsProps) {
+export default function Celebrations() {
   const halls = [
     {
       title: "Grand Amber Banquet Hall",
@@ -56,15 +52,6 @@ export default function Celebrations({ onOpenBooking }: CelebrationsProps) {
                 </li>
               ))}
             </ul>
-
-            <div className="mt-8">
-              <button
-                onClick={() => onOpenBooking("Banquet Event")}
-                className="px-6 py-3 rounded bg-[#A95A01] hover:bg-[#8C4A00] text-white text-[16px] font-medium transition-colors"
-              >
-                Enquire for events and banquets
-              </button>
-            </div>
           </div>
         </div>
       </div>

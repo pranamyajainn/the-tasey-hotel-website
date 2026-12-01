@@ -6,14 +6,10 @@ import {
   Calendar as CalendarIcon,
   Users,
   Search,
-  Compass,
   ChevronLeft,
   ChevronRight,
   Plus,
   Minus,
-  Crown,
-  UtensilsCrossed,
-  PawPrint,
 } from "lucide-react";
 import { isoDaysFromToday } from "@/lib/whatsapp";
 
@@ -37,7 +33,6 @@ export default function Hero({ onOpenBooking }: HeroProps) {
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const [rooms, setRooms] = useState(1);
-  const [experience, setExperience] = useState("Executive Room");
 
   // Popover controls
   const [calendarOpen, setCalendarOpen] = useState(false);
@@ -173,7 +168,6 @@ export default function Hero({ onOpenBooking }: HeroProps) {
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onOpenBooking({
-      category: experience,
       checkIn,
       checkOut,
       guests: guestsSummary,
@@ -245,38 +239,6 @@ export default function Hero({ onOpenBooking }: HeroProps) {
 
       {/* Booking and availability */}
       <div ref={bookingBarRef} className="relative z-30 max-w-5xl mx-auto px-3 sm:px-6 w-full mt-4 sm:mt-8">
-        {/* Experience Selector Tabs */}
-        <div className="grid grid-cols-4 sm:flex sm:flex-nowrap justify-start gap-1.5 sm:gap-1.5 mb-2 sm:mb-2 px-0 sm:px-2">
-          {[
-            { id: "Executive Room", label: "Rooms and suites", shortLabel: "Rooms", icon: Crown, sectionId: "rooms" },
-            { id: "Nahargarh Lion Safari", label: "Wildlife safaris", shortLabel: "Safaris", icon: Compass, sectionId: "nahargarh-lion-safari" },
-            { id: "Elephant Village Excursion", label: "Elephant Village", shortLabel: "Elephants", icon: PawPrint, sectionId: "elephant-village" },
-            { id: "Haldi Restaurant", label: "Dining and rooftop", shortLabel: "Dining", icon: UtensilsCrossed, sectionId: "dining" },
-          ].map((tab) => {
-            const Icon = tab.icon;
-            const active = experience === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => {
-                  setExperience(tab.id);
-                  document.getElementById(tab.sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
-                }}
-                className={`flex items-center justify-center sm:justify-start gap-0 sm:gap-1.5 px-1 py-1.5 sm:px-3.5 sm:py-1.5 rounded sm:rounded-t sm:rounded-b-none text-[11px] sm:text-[14px] transition-all duration-200 whitespace-nowrap border sm:border-b-0 shrink-0 ${
-                  active
-                    ? "bg-[#FFFDF9] text-[#A95A01] border-[#A95A01] sm:border-t-2 sm:-mb-px z-10"
-                    : "bg-[#F8F3EA]/90 text-[#605A50] hover:text-[#011A51] border-[#E5DCCB]"
-                }`}
-              >
-                <Icon className={`w-3.5 h-3.5 shrink-0 hidden sm:block ${active ? "text-[#A95A01]" : "text-[#605A50]"}`} />
-                <span className="md:hidden">{tab.shortLabel}</span>
-                <span className="hidden md:inline">{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
         {/* Main Floating Booking Card */}
         <form
           onSubmit={handleSearchSubmit}
@@ -624,7 +586,6 @@ export default function Hero({ onOpenBooking }: HeroProps) {
 
           {/* Booking Info */}
           <div className="mt-3.5 pt-3 border-t border-[#E5DCCB] hidden sm:flex flex-wrap items-center justify-between gap-3 text-[14px] text-[#605A50]">
-            <span>Concierge safari permits included</span>
             <span className="text-[#011A51]">Amer, Jaipur</span>
           </div>
 

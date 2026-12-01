@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Overview from "@/components/Overview";
@@ -10,30 +9,14 @@ import Dining from "@/components/Dining";
 import Celebrations from "@/components/Celebrations";
 import Gallery from "@/components/Gallery";
 import Footer from "@/components/Footer";
-import BookingModal from "@/components/BookingModal";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import { eglobeBookingUrl } from "@/lib/site";
 
 export default function Home() {
-  const [isBookingOpen, setIsBookingOpen] = useState(false);
-  // Bumped on every open so BookingModal remounts with a clean form.
-  const [bookingSeq, setBookingSeq] = useState(0);
-  const [bookingData, setBookingData] = useState<{
-    category?: string;
-    checkIn?: string;
-    checkOut?: string;
-    guests?: string;
-  }>({});
-
   const handleOpenBooking = (data?: string | { category?: string; checkIn?: string; checkOut?: string; guests?: string }) => {
-    if (typeof data === "string") {
-      setBookingData({ category: data });
-    } else if (data) {
-      setBookingData(data);
-    } else {
-      setBookingData({});
-    }
-    setBookingSeq((n) => n + 1);
-    setIsBookingOpen(true);
+    const details = typeof data === "string" ? { category: data } : data ?? {};
+    // Same tab: new-tab pop-ups are blocked in some browsers (WhatsApp/Instagram in-app ones).
+    window.location.assign(eglobeBookingUrl(details));
   };
 
   return (
@@ -51,13 +34,13 @@ export default function Home() {
       <Rooms onOpenBooking={handleOpenBooking} />
 
       {/* Dining */}
-      <Dining onOpenBooking={handleOpenBooking} />
+      <Dining />
 
       {/* Events */}
-      <Celebrations onOpenBooking={handleOpenBooking} />
+      <Celebrations />
 
       {/* Excursions */}
-      <Excursions onOpenBooking={handleOpenBooking} />
+      <Excursions />
 
       {/* Photo gallery */}
       <Gallery />
@@ -67,14 +50,6 @@ export default function Home() {
 
       {/* Persistent call and WhatsApp shortcuts */}
       <FloatingWhatsApp />
-
-      {/* Interactive Reservation Modal */}
-      <BookingModal
-        key={bookingSeq}
-        isOpen={isBookingOpen}
-        onClose={() => setIsBookingOpen(false)}
-        initialData={bookingData}
-      />
     </main>
   );
 }

@@ -3,11 +3,7 @@
 import Image from "next/image";
 import { MapPin } from "lucide-react";
 
-interface ExcursionsProps {
-  onOpenBooking: (experience: string) => void;
-}
-
-export default function Excursions({ onOpenBooking }: ExcursionsProps) {
+export default function Excursions() {
   const experiences = [
     {
       id: "nahargarh-lion-safari",
@@ -58,7 +54,7 @@ export default function Excursions({ onOpenBooking }: ExcursionsProps) {
           Jaipur excursions
         </h2>
         <p className="mt-3 text-[16px] leading-[1.6] text-[#605A50] max-w-md">
-          Ask the concierge about transport and bookings for nearby forts, parks, and safaris.
+          Forts, parks, and safaris near the hotel, with the distance to each.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-12 mt-10">
@@ -87,13 +83,6 @@ export default function Excursions({ onOpenBooking }: ExcursionsProps) {
                   <MapPin className="w-4 h-4" />
                   View on map
                 </a>
-                <button
-                  type="button"
-                  onClick={() => onOpenBooking(exp.title)}
-                  className="text-[16px] text-[#A95A01] hover:underline"
-                >
-                  Inquire with concierge
-                </button>
               </div>
             </div>
           ))}

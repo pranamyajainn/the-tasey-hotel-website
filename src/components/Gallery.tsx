@@ -136,12 +136,6 @@ export default function Gallery() {
       image: "/images/tasey-07.jpeg",
     },
     {
-      id: 16,
-      title: "Room with wall-mounted TV",
-      category: "Rooms and suites",
-      image: "/images/tasey-19.jpeg",
-    },
-    {
       id: 17,
       title: "Bathroom and wardrobe",
       category: "Rooms and suites",
