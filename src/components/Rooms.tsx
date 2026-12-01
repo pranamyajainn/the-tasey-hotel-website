@@ -115,14 +115,27 @@ export default function Rooms({ onOpenBooking }: RoomsProps) {
         {/* Active Room */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           <div className="lg:col-span-7 relative min-h-[300px] sm:min-h-[420px] rounded overflow-hidden group">
-            <Image
-              src={activeRoom.images[activeImageIndex]}
-              alt={activeRoom.name}
-              fill
-              sizes="(min-width: 1024px) 58vw, 100vw"
-              className="object-cover"
-              priority
-            />
+            {/* Every room photo is stacked here and loads ahead of time, so the arrows
+                and room tabs switch at once. With one <img> whose src changed, the old
+                photo stayed on screen until the new one downloaded, which on a slow
+                phone looked like the same photo for every room. */}
+            {rooms.flatMap((room, roomIdx) =>
+              room.images.map((src, imgIdx) => {
+                const shown = roomIdx === activeRoomIndex && imgIdx === activeImageIndex;
+                return (
+                  <Image
+                    key={src}
+                    src={src}
+                    alt={shown ? room.name : ""}
+                    aria-hidden={!shown}
+                    fill
+                    sizes="(min-width: 1024px) 58vw, 100vw"
+                    className={`object-cover transition-opacity duration-300 ${shown ? "opacity-100" : "opacity-0"}`}
+                    priority={roomIdx === 0 && imgIdx === 0}
+                  />
+                );
+              }),
+            )}
             {activeRoom.images.length > 1 && (
               <>
                 <button
