@@ -114,7 +114,7 @@ export default function Dining() {
                     )
                   }
                   aria-label="Previous photo"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-9 h-9 rounded-full bg-[#011A51]/60 hover:bg-[#011A51]/80 text-white transition-colors"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-9 h-9 rounded-full bg-[#011A51]/90 hover:bg-[#011A51] ring-1 ring-white/80 shadow-md text-white transition-colors"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -124,7 +124,7 @@ export default function Dining() {
                     setActiveImageIndex((activeImageIndex + 1) % current.images.length)
                   }
                   aria-label="Next photo"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-9 h-9 rounded-full bg-[#011A51]/60 hover:bg-[#011A51]/80 text-white transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-9 h-9 rounded-full bg-[#011A51]/90 hover:bg-[#011A51] ring-1 ring-white/80 shadow-md text-white transition-colors"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
