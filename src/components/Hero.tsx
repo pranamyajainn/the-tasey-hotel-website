@@ -15,13 +15,15 @@ import { isoDaysFromToday } from "@/lib/whatsapp";
 
 interface HeroProps {
   onOpenBooking: (details?: { category?: string; checkIn?: string; checkOut?: string; guests?: string }) => void;
+  /** Set by a room's Reserve button; `seq` changes on every click. */
+  roomRequest?: { room: string; seq: number };
 }
 
 /** Placeholder dates for the prerendered HTML only — see the mount effect in Hero. */
 const SEED_CHECK_IN = "2026-09-20";
 const SEED_CHECK_OUT = "2026-09-22";
 
-export default function Hero({ onOpenBooking }: HeroProps) {
+export default function Hero({ onOpenBooking, roomRequest }: HeroProps) {
   // Booking state.
   //
   // These seeds only ever reach the prerendered HTML. The page is statically
@@ -39,11 +41,25 @@ export default function Hero({ onOpenBooking }: HeroProps) {
   const [guestsOpen, setGuestsOpen] = useState(false);
   const [selectingTarget, setSelectingTarget] = useState<"in" | "out">("in");
 
+  // A room's Reserve button asks for dates first: open the calendar on each new click.
+  const room = roomRequest?.room;
+  const [seenSeq, setSeenSeq] = useState(0);
+  if (roomRequest && roomRequest.seq !== seenSeq) {
+    setSeenSeq(roomRequest.seq);
+    setSelectingTarget("in");
+    setCalendarOpen(true);
+    setGuestsOpen(false);
+  }
+
   // Calendar month state, moved onto the real check-in month once mounted.
   const [calYear, setCalYear] = useState(2026);
   const [calMonth, setCalMonth] = useState(8); // 8 is September (0-indexed)
 
   const bookingBarRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (roomRequest) bookingBarRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [roomRequest]);
 
   // Runs once after hydration, where the visitor's actual date is safe to read.
   // The client clock is an external system, so seeding from it here is the
@@ -168,6 +184,7 @@ export default function Hero({ onOpenBooking }: HeroProps) {
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onOpenBooking({
+      category: room,
       checkIn,
       checkOut,
       guests: guestsSummary,
@@ -238,12 +255,17 @@ export default function Hero({ onOpenBooking }: HeroProps) {
       </div>
 
       {/* Booking and availability */}
-      <div ref={bookingBarRef} className="relative z-30 max-w-5xl mx-auto px-3 sm:px-6 w-full mt-4 sm:mt-8">
+      <div ref={bookingBarRef} className="scroll-mt-24 relative z-30 max-w-5xl mx-auto px-3 sm:px-6 w-full mt-4 sm:mt-8">
         {/* Main Floating Booking Card */}
         <form
           onSubmit={handleSearchSubmit}
           className="bg-[#FFFDF9] p-3 sm:p-5 rounded border border-[#E5DCCB] relative"
         >
+          {room && (
+            <p className="mb-2 sm:mb-3 text-[14px] sm:text-[16px] text-[#011A51]">
+              {room}: choose your dates, then press Check rates.
+            </p>
+          )}
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-12 gap-2 sm:gap-3 items-stretch">
 
             {/* Check-in and check-out share one anchor so the calendar popover always lines up under them */}

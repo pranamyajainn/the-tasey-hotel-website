@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Overview from "@/components/Overview";
@@ -13,6 +14,11 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { eglobeBookingUrl } from "@/lib/site";
 
 export default function Home() {
+  // A room's Reserve button sends the guest to the hero date picker first, so
+  // eGlobe opens on dates they chose instead of tomorrow (often sold out).
+  const [roomRequest, setRoomRequest] = useState<{ room: string; seq: number }>();
+  const reserveRoom = (room: string) => setRoomRequest((r) => ({ room, seq: (r?.seq ?? 0) + 1 }));
+
   const handleOpenBooking = (data?: string | { category?: string; checkIn?: string; checkOut?: string; guests?: string }) => {
     const details = typeof data === "string" ? { category: data } : data ?? {};
     // Same tab: new-tab pop-ups are blocked in some browsers (WhatsApp/Instagram in-app ones).
@@ -25,13 +31,13 @@ export default function Home() {
       <Navbar onOpenBooking={handleOpenBooking} />
 
       {/* Hero Section with Quick Availability Bar */}
-      <Hero onOpenBooking={handleOpenBooking} />
+      <Hero onOpenBooking={handleOpenBooking} roomRequest={roomRequest} />
 
       {/* Overview */}
       <Overview />
 
       {/* Rooms and suites */}
-      <Rooms onOpenBooking={handleOpenBooking} />
+      <Rooms onOpenBooking={reserveRoom} />
 
       {/* Dining */}
       <Dining />
